@@ -1,0 +1,47 @@
+01_normal_circulation: 3.6 s
+    Systemic flow Qs: 4.795 L/min
+    Aortic systolic: 102.4 mmHg
+    Aortic diastolic: 67.26 mmHg
+    PA mean: 12.51 mmHg
+    Aortic saturation: 98 %
+02_dilv_ltga_no_ps: 1.5 s
+    Systemic flow Qs: 2.557 L/min
+    Qp/Qs: 3.802 
+    PA mean: 20.85 mmHg
+    Aortic saturation: 86.18 %
+03_dilv_ltga_with_ps: 1.7 s
+    Systemic flow Qs: 4.918 L/min
+    Qp/Qs: 0.921 
+    PA mean: 11.24 mmHg
+    Aortic saturation: 72.64 %
+    Pulmonary outflow peak gradient: 113.9 mmHg
+04_dilv_pulmonary_valve_sweep: 0.2 s
+    Simulations: 60 
+    Failed simulations: 0 
+05_pulmonary_artery_waves: 2.1 s
+    Main PA pressure max: 17.49 mmHg
+    Left PA distal mean flow: 2.234 L/min
+    Mass balance error: 0.01737 %
+06_stenosis_3d_flow: 126.4 s
+    Fluid cells: 1.23e+05 
+    Peak velocity: 6.347 cm/s
+    Pressure loss over the segment: 0.01256 mmHg
+    Solver speed: 72.2 MLUP/s
+07_cavity_re100: 5.5 s
+    Largest difference from Ghia: 0.005089 of lid speed
+08_vessel_wall: 0.4 s
+    Peak hoop stress: 122.3 kPa
+    Lumen diameter increase: 3.545 mm
+09_uncertainty_dilv: 1.2 s
+    Qp/Qs 2.5%: 0.6501 
+    Qp/Qs 97.5%: 1.274 
+10_sobol_saturation_dilv: 2.2 s
+    PVAREA total: 0.3105 
+    RS total: 0.01702 
+    RP total: 0.002172 
+    HB total: 0.5678 
+11_parameter_estimation: 3.1 s
+    RS estimate: 1 mmHg s/mL
+    RP estimate: 0.07998 mmHg s/mL
+    PVAREA estimate: 0.6001 cm2
+    Weighted misfit (sum of squares): 3.124e-05 
