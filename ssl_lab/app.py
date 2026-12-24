@@ -223,6 +223,13 @@ def image_card(im, th):
     return w
 
 
+def opengl_ok():
+    """True when the graphics driver offers OpenGL 2 or later, which the 3D view needs."""
+    from PySide6.QtGui import QOpenGLContext
+    c = QOpenGLContext()
+    return c.create() and c.format().majorVersion() >= 2
+
+
 class View3D(QWidget):
     """Vessel wall as a surface, with a movable colour slice and fast-flow isosurface."""
 
@@ -339,10 +346,11 @@ class ResultView(QTabWidget):
         v.addWidget(t, 1)
         self.addTab(page, "Values")
         if r.volume:
-            try:
+            if opengl_ok():
                 self.addTab(View3D(r.volume, th), "3D")
-            except Exception as e:
-                self.addTab(label(f"3D view is unavailable: {e}", "dim", True), "3D")
+            else:
+                self.addTab(label("The 3D view needs a graphics driver with OpenGL 2 or later. "
+                                  "The charts show the same flow as a slice.", "dim", True), "3D")
         log = pg.QtWidgets.QPlainTextEdit((job.folder / "log.txt").read_text(encoding="utf-8"))
         log.setReadOnly(True)
         self.addTab(log, "Log")

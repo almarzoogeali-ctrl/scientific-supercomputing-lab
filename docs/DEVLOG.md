@@ -26,6 +26,8 @@ Problems found by testing, and what was done:
 - The CPU flow solver was several times slower than memory allows. MSVC had not vectorized any loop inside the OpenMP region.
   Moving the loops to a separate function raised 3D speed from 48 to about 140 million cells per second (solid cells included) with unchanged results.
 - Flow solver speed counted solid cells too. It now counts fluid cells only, which lowers the reported numbers.
+- The self-test of the installed program failed although the source version passed: SciPy's Sobol data file was missing from the
+  package. Added it. `vcomp140.dll` was missing too and would have failed on a computer without the Visual C++ runtime.
 - Earlier plan: 4 threads for grid solvers. The finished solvers are faster with 8, so the default changed.
 
 Not done: MPI, CUDA, GPU PyTorch, fluid-structure interaction, turbulence, digital signing of the installer.

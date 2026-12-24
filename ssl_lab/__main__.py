@@ -67,7 +67,7 @@ def selftest(path):
             time.sleep(0.02)
         good = j.status == "done" and w.shown is j
         if good and w.results.res.volume:
-            good = isinstance(w.results.widget(2), app.View3D)
+            good = isinstance(w.results.widget(2), app.View3D) or not app.opengl_ok()
             w.results.setCurrentIndex(2)
             q.processEvents()
         if good:
@@ -83,6 +83,7 @@ def selftest(path):
     w.toggle_theme()
     w.toggle_theme()
     w.read_hardware()
+    lines.append(f"OpenGL for the 3D view: {'yes' if app.opengl_ok() else 'no'}")
     lines.append(f"monitor: {w.mini.text()!r}")
     w.close()
     lines += [f"FAIL interface error: {e}" for e in errors]

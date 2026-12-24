@@ -42,6 +42,9 @@ jobs:
           $p = Start-Process "$app\SSL.exe" -ArgumentList 'selftest',"$PWD\installed_selftest.txt" -Wait -PassThru
           Get-Content installed_selftest.txt
           if ($p.ExitCode) { exit 1 }
+          & "$app\SSL-cli.exe" validate installed_validation.md
+          if ($LASTEXITCODE) { Get-Content installed_validation.md; exit 1 }
+          Select-String 'passed,' installed_validation.md
           Get-FileHash $setup | Format-List
       - uses: actions/upload-artifact@v4
         if: always()
@@ -51,3 +54,4 @@ jobs:
             dist/SSL-Setup-*.exe
             ci_validation.md
             installed_selftest.txt
+            installed_validation.md
