@@ -63,7 +63,7 @@ model assumes that blood mixes completely in the ventricle, which real hearts ma
 - **Accuracy:** 25 of 25 checks pass against exact solutions, published data (Ghia et al. 1982 for the cavity flow) or independent
   solvers. See the [validation report](reports/VALIDATION_REPORT.md). These checks show that the equations are solved correctly,
   not that a model matches a particular patient.
-- **Speed:** measured on a laptop with a 4-core Intel i7-1180G7 and Iris Xe graphics, about 870 full circulation simulations per second
+- **Speed:** measured on a laptop with a 4-core Intel i7-1180G7 and Iris Xe graphics, about 860 full circulation simulations per second
   on the CPU. The GPU runs 3D flow 3.4 times faster than the CPU. See the [benchmark report](reports/BENCHMARK_REPORT.md).
 
 The name states an ambition. The program runs on a personal computer and does not reach supercomputer performance.
@@ -120,7 +120,7 @@ MPI, CUDA, fluid-structure interaction, turbulence models, and valve or vessel s
 
 ### الدقة والسرعة
 
-نجح البرنامج في 25 فحصًا من 25 مقارنةً بحلول دقيقة أو بيانات منشورة أو حلّالات مستقلة. وينفّذ نحو 870 محاكاة كاملة للدورة الدموية في الثانية على حاسوب محمول رباعي النواة. هذا أداء حاسوب شخصي وليس حاسوبًا فائقًا.
+نجح البرنامج في 25 فحصًا من 25 مقارنةً بحلول دقيقة أو بيانات منشورة أو حلّالات مستقلة. وينفّذ نحو 860 محاكاة كاملة للدورة الدموية في الثانية على حاسوب محمول رباعي النواة. هذا أداء حاسوب شخصي وليس حاسوبًا فائقًا.
 
 طريقة الاستخدام في [دليل المستخدم](docs/USER_MANUAL.md).
 
