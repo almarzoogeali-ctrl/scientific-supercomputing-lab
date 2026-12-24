@@ -225,9 +225,15 @@ def image_card(im, th):
 
 def opengl_ok():
     """True when the graphics driver offers OpenGL 2 or later, which the 3D view needs."""
-    from PySide6.QtGui import QOpenGLContext
-    c = QOpenGLContext()
-    return c.create() and c.format().majorVersion() >= 2
+    from OpenGL import GL
+    from PySide6.QtGui import QOffscreenSurface, QOpenGLContext
+    c, f = QOpenGLContext(), QOffscreenSurface()
+    f.create()
+    if not (c.create() and c.makeCurrent(f)):
+        return False
+    version = GL.glGetString(GL.GL_VERSION) or b"0"  # the real driver version; Qt's format can overstate it
+    c.doneCurrent()
+    return int(version.split(b".")[0]) >= 2
 
 
 class View3D(QWidget):
