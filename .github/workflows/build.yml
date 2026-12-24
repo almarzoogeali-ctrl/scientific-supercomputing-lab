@@ -1,0 +1,52 @@
+name: build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements.lock.txt }
+      - run: pip install --only-binary=:all: -r requirements.lock.txt
+      - run: core\build.cmd
+        shell: cmd
+      - name: Software tests
+        run: python -m unittest discover tests
+      - name: Numerical validation (no GPU on this server)
+        run: python tests/run_validation.py ci_validation.md
+      - name: Build the program
+        run: packaging\build_exe.cmd
+        shell: cmd
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc /Q packaging\installer.iss
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Install silently and test the installed program without Python on PATH
+        shell: pwsh
+        run: |
+          $setup = (Get-Item dist\SSL-Setup-*.exe).FullName
+          Start-Process $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
+          $env:PATH = "$env:WINDIR\System32;$env:WINDIR"
+          $env:PYTHONHOME = $env:PYTHONPATH = $null
+          $app = "$env:LOCALAPPDATA\Programs\SSL"
+          $p = Start-Process "$app\SSL.exe" -ArgumentList 'selftest',"$PWD\installed_selftest.txt" -Wait -PassThru
+          Get-Content installed_selftest.txt
+          if ($p.ExitCode) { exit 1 }
+          Get-FileHash $setup | Format-List
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SSL-installer
+          path: |
+            dist/SSL-Setup-*.exe
+            ci_validation.md
+            installed_selftest.txt

@@ -1,0 +1,15 @@
+.venv/
+build/
+dist/
+__pycache__/
+*.obj
+*.exe
+*.dll
+*.lib
+*.exp
+*.nbi
+*.nbc
+reports/*.log
+reports/*_console.txt
+reports/selftest*.txt
+demo_results/

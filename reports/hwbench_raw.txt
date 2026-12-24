@@ -1,0 +1,28 @@
+logical_cpus=8
+threads=1 avx2_dp_gflops=65.9 avx512_dp_gflops=68.5 triad_gbs=25.7 jacobi256_mlups=859 identical_to_serial=1
+threads=2 avx2_dp_gflops=115.0 avx512_dp_gflops=118.0 triad_gbs=42.7 jacobi256_mlups=1237 identical_to_serial=1
+threads=4 avx2_dp_gflops=192.1 avx512_dp_gflops=199.8 triad_gbs=43.9 jacobi256_mlups=2329 identical_to_serial=1
+threads=8 avx2_dp_gflops=225.7 avx512_dp_gflops=215.7 triad_gbs=44.6 jacobi256_mlups=2065 identical_to_serial=1
+gpu_name=Intel(R) Iris(R) Xe Graphics
+gpu_cl=OpenCL 3.0 NEO 
+gpu_eu=96
+gpu_mhz=1100
+gpu_shared_mem_mb=7090
+gpu_max_alloc_mb=3545
+gpu_fp64=0
+gpu_fp16=1
+gpu_peak_sp_gflops=1529.1
+gpu_triad_gbs=59.3
+sustained_load threads=4 seconds=60
+t=5 avx2_dp_gflops=174.7
+t=10 avx2_dp_gflops=184.2
+t=15 avx2_dp_gflops=168.7
+t=20 avx2_dp_gflops=173.1
+t=25 avx2_dp_gflops=161.2
+t=30 avx2_dp_gflops=163.6
+t=35 avx2_dp_gflops=164.6
+t=40 avx2_dp_gflops=169.3
+t=45 avx2_dp_gflops=168.7
+t=50 avx2_dp_gflops=170.1
+t=55 avx2_dp_gflops=171.8
+t=60 avx2_dp_gflops=160.0
