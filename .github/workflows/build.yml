@@ -33,6 +33,7 @@ jobs:
           if ($LASTEXITCODE) { exit 1 }
       - name: Install silently and test the installed program without Python on PATH
         shell: pwsh
+        timeout-minutes: 20
         run: |
           $setup = (Get-Item dist\SSL-Setup-*.exe).FullName
           Start-Process $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait

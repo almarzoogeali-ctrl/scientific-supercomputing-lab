@@ -41,6 +41,16 @@ def demo(out):
 
 
 def selftest(path):
+    """Never leaves a dialog open: any failure is written to the file and returned as exit code 1."""
+    import traceback
+    try:
+        return _selftest(path)
+    except Exception:
+        Path(path).write_text(traceback.format_exc() + "SELFTEST FAILED\n", encoding="utf-8")
+        return 1
+
+
+def _selftest(path):
     """Runs through the real job manager, so worker processes are exercised too."""
     import os
     import tempfile
@@ -85,6 +95,7 @@ def selftest(path):
     w.read_hardware()
     lines.append(f"OpenGL for the 3D view: {'yes' if app.opengl_ok() else 'no'}")
     lines.append(f"monitor: {w.mini.text()!r}")
+    w.jobs.shutdown()
     w.close()
     lines += [f"FAIL interface error: {e}" for e in errors]
     ok &= not errors

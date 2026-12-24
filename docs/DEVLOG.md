@@ -28,6 +28,8 @@ Problems found by testing, and what was done:
 - Flow solver speed counted solid cells too. It now counts fluid cells only, which lowers the reported numbers.
 - The self-test of the installed program failed although the source version passed: SciPy's Sobol data file was missing from the
   package. Added it. `vcomp140.dll` was missing too and would have failed on a computer without the Visual C++ runtime.
+- On the build server, which has no graphics card, the installed self-test hung, most likely on an error dialog. The self-test now
+  writes errors to its file, and the OpenGL check asks the driver directly.
 - Earlier plan: 4 threads for grid solvers. The finished solvers are faster with 8, so the default changed.
 
 Not done: MPI, CUDA, GPU PyTorch, fluid-structure interaction, turbulence, digital signing of the installer.
